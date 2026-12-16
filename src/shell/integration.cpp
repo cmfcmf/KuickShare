@@ -3,7 +3,6 @@
 #include "execquote.h"
 #include "launcher.h"
 
-#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -69,7 +68,7 @@ bool Integration::markAsked()
 
 bool Integration::installMenuEntry()
 {
-    const QString exec = Launcher::hostExec(false, quoteForExec(QCoreApplication::applicationFilePath()), QStringLiteral("%U"));
+    const QString exec = Launcher::hostExec(false, quoteForExec(Launcher::hostProgram()), QStringLiteral("%U"));
     const QString icons = dataDir() + QStringLiteral("/icons/hicolor");
     return copyResource(QStringLiteral(":/data/icons/hicolor/scalable/apps/") + appId + QStringLiteral(".svg"), icons + QStringLiteral("/scalable/apps/") + appId + QStringLiteral(".svg")) && copyResource(QStringLiteral(":/data/icons/hicolor/symbolic/apps/") + appId + QStringLiteral("-symbolic.svg"), icons + QStringLiteral("/symbolic/apps/") + appId + QStringLiteral("-symbolic.svg")) && copyResource(QStringLiteral(":/data/") + appId + QStringLiteral(".desktop"), menuEntryPath(), exec.toUtf8());
 }

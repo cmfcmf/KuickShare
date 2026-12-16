@@ -124,6 +124,20 @@ private Q_SLOTS:
     {
         QCOMPARE(Launcher::hostHome(false, QStandardPaths::GenericDataLocation), QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation));
     }
+
+    void hostProgramUsesTheConfiguredOverrideOrFallsBackToTheBinary()
+    {
+        QCOMPARE(Launcher::hostProgram({}, QStringLiteral("/opt/kuickshare")), QStringLiteral("/opt/kuickshare"));
+        QCOMPARE(Launcher::hostProgram(QStringLiteral("   "), QStringLiteral("/opt/kuickshare")), QStringLiteral("/opt/kuickshare"));
+        QCOMPARE(Launcher::hostProgram(QStringLiteral("kuickshare"), QStringLiteral("/nix/store/abc-kuickshare/bin/.kuickshare-wrapped")), QStringLiteral("kuickshare"));
+        QCOMPARE(Launcher::hostProgram(QStringLiteral("/opt/my app/kuickshare"), QStringLiteral("/other")), QStringLiteral("/opt/my app/kuickshare"));
+#ifdef KUICKSHARE_EXEC_PROGRAM
+        const QString configured = QStringLiteral(KUICKSHARE_EXEC_PROGRAM);
+        QCOMPARE(Launcher::hostProgram(), configured.trimmed().isEmpty() ? QCoreApplication::applicationFilePath() : configured);
+#else
+        QCOMPARE(Launcher::hostProgram(), QCoreApplication::applicationFilePath());
+#endif
+    }
 };
 
 QTEST_GUILESS_MAIN(LauncherTest)

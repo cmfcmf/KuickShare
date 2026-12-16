@@ -2,7 +2,6 @@
 #include "execquote.h"
 #include "launcher.h"
 
-#include <QCoreApplication>
 #include <QDebug>
 #include <QDir>
 #include <QFile>
@@ -95,7 +94,7 @@ bool Autostart::setEnabled(bool enabled)
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text)) {
         return false;
     }
-    const QString exec = Launcher::hostExec(false, quoteForExec(QCoreApplication::applicationFilePath()), QStringLiteral("--background"));
+    const QString exec = Launcher::hostExec(false, quoteForExec(Launcher::hostProgram()), QStringLiteral("--background"));
     const QString content = QStringLiteral(
                                 "[Desktop Entry]\n"
                                 "Type=Application\n"

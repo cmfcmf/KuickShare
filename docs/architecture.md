@@ -109,7 +109,7 @@ The core is behind one lock, but a send holds it only briefly: to take a snapsho
 | `transfermodel.*` | `TransferModel`: live and history rows; `beginPending`/`failPending` show a send before the core reports it; `busy` and `transferEnded` feed the Send page and the toasts |
 | `transferfiltermodel.*` | `TransferFilterModel`: `TransferModel` narrowed by direction, status group and search text for the Transfers page |
 | `devicemodel.*` | Nearby devices |
-| `autostart.*`, `portalautostart.*`, `integration.*`, `dolphinmenu.*`, `launcher.h`, `execquote.h` | Autostart entry (through the Background portal in the Flatpak) and Dolphin entry, first-launch question, `Exec` quoting, AppImage and Flatpak path detection |
+| `autostart.*`, `portalautostart.*`, `integration.*`, `dolphinmenu.*`, `launcher.h`, `execquote.h` | Autostart entry (through the Background portal in the Flatpak) and Dolphin entry, first-launch question, `Exec` quoting, AppImage and Flatpak path detection, and the optional `KUICKSHARE_EXEC_PROGRAM` build-time override |
 | `requirementsreport.h` | Parses and validates the requirements report (schema, size and row limits, text cleaned) and formats the diagnostic report |
 | `qml/` | Pages (Send, Transfers, Settings, Help), dialogs (`WifiRequirementsDialog.qml` among them), and `ToastStack.qml`: transient messages shown on whatever page is open |
 

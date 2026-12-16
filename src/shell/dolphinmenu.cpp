@@ -2,7 +2,6 @@
 #include "execquote.h"
 #include "launcher.h"
 
-#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -41,14 +40,14 @@ bool DolphinMenu::setEnabled(bool enabled)
         return !QFile::exists(path) || QFile::remove(path);
     }
 
-    // The entry is the one the installer uses (data/kuickshare-send.desktop), with the running binary as Exec.
+    // The entry is the one the installer uses (data/kuickshare-send.desktop), with the running binary (or configured Exec program) as Exec.
     QFile source(QStringLiteral(":/data/kuickshare-send.desktop"));
     if (!source.open(QIODevice::ReadOnly | QIODevice::Text) || !QDir().mkpath(QFileInfo(path).absolutePath())) {
         return false;
     }
     QByteArray content = source.readAll();
     const bool flatpak = Launcher::inFlatpak();
-    const QString exec = Launcher::hostExec(flatpak, quoteForExec(QCoreApplication::applicationFilePath()), flatpak ? QStringLiteral("@@ %F @@") : QStringLiteral("%F"));
+    const QString exec = Launcher::hostExec(flatpak, quoteForExec(Launcher::hostProgram()), flatpak ? QStringLiteral("@@ %F @@") : QStringLiteral("%F"));
     content.replace("Exec=kuickshare %F", QByteArrayLiteral("Exec=") + exec.toUtf8());
 
     QSaveFile file(path);

@@ -11,6 +11,7 @@
 
 #include <algorithm>
 
+#include "buildconfig.h"
 #include "execquote.h"
 
 namespace Launcher
@@ -105,6 +106,20 @@ namespace Launcher
     {
         QFile file(QStringLiteral("/proc/self/mountinfo"));
         return file.open(QIODevice::ReadOnly | QIODevice::Text) && isSharedWithHost(QString::fromUtf8(file.readAll()), path);
+    }
+
+    inline QString hostProgram(const QString &configured, const QString &applicationFilePath)
+    {
+        return configured.trimmed().isEmpty() ? applicationFilePath : configured;
+    }
+
+    inline QString hostProgram()
+    {
+#ifdef KUICKSHARE_EXEC_PROGRAM
+        return hostProgram(QStringLiteral(KUICKSHARE_EXEC_PROGRAM), QCoreApplication::applicationFilePath());
+#else
+        return QCoreApplication::applicationFilePath();
+#endif
     }
 
     inline QString hostExec(bool flatpak, const QString &quotedProgram, const QString &arguments)

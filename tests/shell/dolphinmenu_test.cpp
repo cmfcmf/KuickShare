@@ -4,6 +4,8 @@
 #include <QtTest>
 
 #include "dolphinmenu.h"
+#include "execquote.h"
+#include "launcher.h"
 
 class DolphinMenuTest : public QObject
 {
@@ -15,6 +17,9 @@ private Q_SLOTS:
         // The entry goes to $XDG_DATA_HOME/kio/servicemenus: use a scratch directory.
         QVERIFY(m_dir.isValid());
         qputenv("XDG_DATA_HOME", m_dir.path().toUtf8());
+        // The test binary is not an AppImage; an inherited APPIMAGE would point the entry at one.
+        qunsetenv("APPIMAGE");
+        qunsetenv("APPDIR");
     }
 
     void enablingWritesAnExecutableEntryForThisBinary()
@@ -29,7 +34,7 @@ private Q_SLOTS:
         QVERIFY(file.open(QIODevice::ReadOnly | QIODevice::Text));
         const QByteArray content = file.readAll();
         QVERIFY(content.contains("Actions=sendWithKuickShare"));
-        QVERIFY(content.contains("Exec=\"" + QCoreApplication::applicationFilePath().toUtf8() + "\" %F"));
+        QVERIFY(content.contains("Exec=" + quoteForExec(Launcher::hostProgram()).toUtf8() + " %F"));
     }
 
     void disablingRemovesTheEntryAndIsRepeatable()

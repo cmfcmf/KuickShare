@@ -122,7 +122,7 @@ private:
 
     QString expectedExec() const
     {
-        return Launcher::hostExec(false, quoteForExec(QCoreApplication::applicationFilePath()), QStringLiteral("--background"));
+        return Launcher::hostExec(false, quoteForExec(Launcher::hostProgram()), QStringLiteral("--background"));
     }
 
     QByteArray expectedExecLine() const

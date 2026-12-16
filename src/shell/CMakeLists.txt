@@ -18,6 +18,14 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Path to the kuickshared cargo produced; build/build-host-payload.sh passes it (absolute or relative to the source root), dev builds leave it empty and keep the target/debug link below.
 set(KUICKSHARED_PATH "" CACHE FILEPATH "Built kuickshared, installed next to the shell (the tarball payload)")
+# Program name or path written into generated desktop entries (autostart, Dolphin service menu, menu integration) outside Flatpak and AppImage; empty falls back to the running binary. Useful for packages whose binary is wrapped or lives under an immutable path (e.g. Nix, Guix).
+set(KUICKSHARE_EXEC_PROGRAM "" CACHE STRING "Program name or path for generated desktop Exec= lines (empty uses the running binary)")
+if(KUICKSHARE_EXEC_PROGRAM MATCHES "[\r\n]")
+    message(FATAL_ERROR "KUICKSHARE_EXEC_PROGRAM must not contain newlines")
+endif()
+string(REPLACE "\\" "\\\\" KUICKSHARE_EXEC_PROGRAM_ESCAPED "${KUICKSHARE_EXEC_PROGRAM}")
+string(REPLACE "\"" "\\\"" KUICKSHARE_EXEC_PROGRAM_ESCAPED "${KUICKSHARE_EXEC_PROGRAM_ESCAPED}")
+configure_file(buildconfig.h.in "${CMAKE_CURRENT_BINARY_DIR}/buildconfig.h" @ONLY)
 
 find_package(Qt6 6.11 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 DBus Widgets)
 find_package(KF6 REQUIRED COMPONENTS Kirigami I18n CoreAddons Crash DBusAddons)
